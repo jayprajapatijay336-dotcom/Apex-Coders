@@ -211,12 +211,11 @@ Respond in {lang} language."""
 
             if response:
                 result_text = response.text
-
-                if "healthy" in result_text.lower()[:300]:
-                    st.success("Plant looks healthy!")
+                first_part = result_text.lower()[:300]
+                if "unhealthy" in first_part or "disease" in first_part:
+                     st.warning("Disease detected - see details below")
                 else:
-                    st.warning("Disease detected - see details below")
-
+                 st.success("Plant looks healthy!")
                 st.markdown(f'<div class="result-card">{result_text}</div>', unsafe_allow_html=True)
 
                 # ---- Speaker / Listen option ----
